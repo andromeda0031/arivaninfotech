@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+.hero-section {
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    background: #111;
+}
+
+.hero-section .container {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.content {
+    border-radius: 40px;
+    animation: 200s linear infinite brightness;
+    overflow: hidden;
+}
+
+.container-full {
+    justify-content: center;
+    align-items: center;
+    width: 1000px;
+    height: 562px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    transform: scale(1);
+}
+
+.backgroundImage,
+.boyImage {
+    object-fit: cover;
+    position: absolute;
+    width: 1000px;
+    height: 100%;
+}
+
+.backgroundImage {
+    z-index: 1;
+}
+
+.boyImage {
+    z-index: 4;
+    width: auto;
+    animation: 200s linear infinite blur;
+}
+
+.cube-container {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    position: absolute;
+    z-index: 2;
+}
+
+.cube {
+    width: 870px;
+    height: 190px;
+    transform-style: preserve-3d;
+    perspective: 480px;
+    perspective-origin: 51% 70%;
+    position: relative;
+}
+
+.face {
+    opacity: 0.5;
+    background: transparent;
+    align-items: center;
+    width: 870px;
+    height: 190px;
+    display: flex;
+    position: absolute;
+    overflow: hidden;
+}
+
+.top,
+.bottom {
+    width: 870px;
+    height: 870px;
+}
+
+.front {
+    display: none;
+    transform: translateZ(435px);
+}
+
+.back {
+    transform: translateZ(-435px) rotateY(180deg) scaleX(-1);
+}
+
+.left {
+    transform: translate(-435px) rotateY(-90deg) scaleX(-1);
+}
+
+.right {
+    transform: translate(435px) rotateY(90deg) scaleX(-1);
+}
+
+.top {
+    transform: translateY(-435px) rotateX(90deg) scaleY(-1);
+}
+
+.bottom {
+    transform: translateY(-245px) rotateX(-90deg) scaleY(-1);
+}
+
+.face p {
+    white-space: nowrap;
+    color: #fff;
+    padding-top: 20px;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: calc(6em + 13.3px);
+    font-weight: 400;
+    animation: 5s ease-in-out infinite text-glow;
+    overflow: hidden;
+}
+
+.face span {
+    color: red;
+}
+
+.container-reflect {
+    filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    margin-top: 380px;
+    display: flex;
+    position: absolute;
+    z-index: 2;
+}
+
+.container-reflect .cube {
+    perspective-origin: 51% -30%;
+}
+
+.container-reflect .back {
+    transform: translateZ(-435px) rotateY(180deg) scaleX(-1) scaleY(-1);
+}
+
+.container-reflect .left {
+    transform: translate(-435px) rotateY(-90deg) scaleX(-1) scaleY(-1);
+}
+
+.container-reflect .right {
+    transform: translate(435px) rotateY(90deg) scaleX(-1) scaleY(-1);
+}
+
+.container-reflect p {
+    transform: scaleY(0.7);
+}
+
+.animated.hue {
+    z-index: 5;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    opacity: 1;
+    background: radial-gradient(#1e5799 0, #7db9e8);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.hue.animated {
+    animation: 8s infinite filter-animation;
+}
+
+.left p {
+    margin-left: 480px;
+    animation: 200s linear infinite left;
+}
+
+.back p {
+    margin-left: -390px;
+    animation: 200s linear infinite back;
+}
+
+.right p {
+    margin-left: -1260px;
+    animation: 200s linear infinite right;
+}
+
+@keyframes left {
+    to {
+        margin-left: -54000px;
+    }
+}
+
+@keyframes back {
+    to {
+        margin-left: -54870px;
+    }
+}
+
+@keyframes right {
+    to {
+        margin-left: -55740px;
+    }
+}
+
+@keyframes filter-animation {
+    0%,
+    100% {
+        filter: hue-rotate(0deg);
+    }
+
+    50% {
+        filter: hue-rotate(100deg);
+    }
+}
+
+@keyframes blur {
+    0% {
+        filter: blur(0);
+    }
+
+    100% {
+        filter: blur(3px);
+    }
+}
+
+@keyframes brightness {
+    0% {
+        filter: brightness(1) contrast(1);
+    }
+
+    100% {
+        filter: brightness(0.8) contrast(1.3);
+    }
+}
+
+@keyframes text-glow {
+    0%,
+    100% {
+        text-shadow: 0 0 5px #fff3;
+    }
+
+    50% {
+        text-shadow: 0 0 20px #ffffff80;
+    }
+}
